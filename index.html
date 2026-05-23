@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sravani Vatti | Python Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0a0f1e;
+  --navy2:#111827;
+  --navy3:#1a2235;
+  --blue:#2563eb;
+  --blue-light:#3b82f6;
+  --cyan:#06b6d4;
+  --gold:#f59e0b;
+  --white:#f8fafc;
+  --grey:#94a3b8;
+  --grey2:#64748b;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --glow:rgba(37,99,235,0.15);
+  --font-display:'Cormorant Garamond',serif;
+  --font-ui:'Outfit',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font-family:var(--font-ui);font-weight:300;line-height:1.7;overflow-x:hidden;cursor:default}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:0 3rem;height:68px;display:flex;justify-content:space-between;align-items:center;background:rgba(10,15,30,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-brand{display:flex;align-items:center;gap:0.75rem}
+.nav-initials{width:36px;height:36px;border-radius:8px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:#fff}
+.nav-name{font-size:0.95rem;font-weight:500;letter-spacing:0.02em}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--grey);text-decoration:none;font-size:0.82rem;font-weight:400;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--blue-light);transform:scaleX(0);transition:transform 0.25s}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-hire{padding:0.45rem 1.2rem;background:var(--blue);color:#fff;border-radius:6px;font-size:0.8rem;font-weight:500;text-decoration:none;letter-spacing:0.04em;transition:background 0.2s,transform 0.2s}
+.nav-hire:hover{background:var(--blue-light);transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 3rem;gap:4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-100px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,0.12) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-150px;left:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,0.07) 0%,transparent 70%);pointer-events:none}
+
+/* grid lines bg */
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+
+.hero-left{position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.35rem 0.9rem;background:rgba(37,99,235,0.15);border:1px solid rgba(37,99,235,0.35);border-radius:100px;font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--blue-light);margin-bottom:2rem}
+.hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--cyan);display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.hero-title{font-family:var(--font-display);font-size:clamp(3rem,5.5vw,5.5rem);font-weight:300;line-height:1.05;margin-bottom:1.5rem;letter-spacing:-0.01em}
+.hero-title strong{font-weight:600;display:block}
+.hero-title em{font-style:italic;color:var(--cyan)}
+.hero-desc{font-size:1rem;color:var(--grey);line-height:1.85;max-width:480px;margin-bottom:2.5rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.75rem;border-radius:8px;font-family:var(--font-ui);font-size:0.85rem;font-weight:500;text-decoration:none;letter-spacing:0.03em;transition:all 0.25s;cursor:pointer;border:none}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-light);transform:translateY(-2px);box-shadow:0 8px 25px rgba(37,99,235,0.35)}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid var(--border2)}
+.btn-ghost:hover{background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.25);transform:translateY(-2px)}
+.hero-links{display:flex;gap:1.25rem}
+.social-link{display:flex;align-items:center;gap:0.5rem;color:var(--grey);text-decoration:none;font-size:0.8rem;font-weight:400;letter-spacing:0.04em;transition:color 0.2s}
+.social-link svg{width:16px;height:16px;opacity:0.7}
+.social-link:hover{color:var(--white)}
+
+.hero-right{position:relative;z-index:1;display:flex;flex-direction:column;gap:1rem}
+.info-card{background:var(--navy2);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:border-color 0.3s,transform 0.3s}
+.info-card:hover{border-color:var(--border2);transform:translateX(-4px)}
+.info-card-label{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--grey2);margin-bottom:0.75rem}
+.info-card-title{font-family:var(--font-display);font-size:1.4rem;font-weight:400;margin-bottom:0.35rem}
+.info-card-sub{font-size:0.82rem;color:var(--grey);line-height:1.6}
+.stack-pills{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.75rem}
+.pill{padding:0.25rem 0.7rem;border-radius:4px;font-size:0.72rem;font-weight:500;background:rgba(37,99,235,0.12);color:#93c5fd;border:1px solid rgba(37,99,235,0.2)}
+.pill.cyan{background:rgba(6,182,212,0.1);color:#67e8f9;border-color:rgba(6,182,212,0.2)}
+.pill.gold{background:rgba(245,158,11,0.1);color:#fcd34d;border-color:rgba(245,158,11,0.2)}
+
+/* ABOUT */
+.section{padding:7rem 3rem;max-width:1200px;margin:0 auto}
+.section-tag{display:inline-flex;align-items:center;gap:0.6rem;font-size:0.7rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--blue-light);margin-bottom:1rem}
+.section-tag::before{content:'';width:24px;height:2px;background:var(--blue-light);border-radius:1px}
+.section-heading{font-family:var(--font-display);font-size:clamp(2.2rem,4vw,3.5rem);font-weight:300;line-height:1.1;margin-bottom:0.5rem}
+.section-heading em{font-style:italic;color:var(--cyan)}
+
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:start;margin-top:3.5rem}
+.about-body p{color:var(--grey);line-height:1.95;margin-bottom:1.1rem;font-size:0.97rem}
+.about-body p:first-child{color:var(--white);font-size:1.05rem}
+.about-highlight{display:flex;align-items:flex-start;gap:1rem;padding:1.25rem;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.2);border-radius:12px;margin-top:2rem}
+.about-highlight-icon{font-size:1.5rem;line-height:1;margin-top:2px}
+.about-highlight-text{font-size:0.85rem;color:var(--grey);line-height:1.7}
+.about-highlight-text strong{color:var(--white);display:block;margin-bottom:0.2rem;font-weight:500}
+
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+.metric{background:var(--navy2);padding:2rem 1.5rem;text-align:center}
+.metric-val{font-family:var(--font-display);font-size:3rem;font-weight:300;line-height:1;color:var(--white);margin-bottom:0.3rem}
+.metric-val span{color:var(--cyan);font-style:italic}
+.metric-lbl{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey2)}
+
+/* SKILLS */
+.skills-wrapper{background:var(--navy2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:7rem 3rem}
+.skills-inner{max-width:1200px;margin:0 auto}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem}
+.skill-block{background:var(--navy);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;overflow:hidden;transition:all 0.3s}
+.skill-block:hover{border-color:rgba(37,99,235,0.4);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.3)}
+.skill-block::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.skill-block:hover::after{transform:scaleX(1)}
+.skill-icon{width:44px;height:44px;border-radius:10px;background:rgba(37,99,235,0.15);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.25rem}
+.skill-name{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--blue-light);margin-bottom:0.6rem;font-weight:600}
+.skill-items{display:flex;flex-wrap:wrap;gap:0.45rem}
+.s-tag{padding:0.3rem 0.65rem;border-radius:5px;font-size:0.75rem;font-weight:400;background:var(--navy2);color:var(--grey);border:1px solid var(--border)}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3.5rem}
+.project-card{background:var(--navy2);border:1px solid var(--border);border-radius:20px;padding:2.5rem;position:relative;overflow:hidden;transition:all 0.35s;display:flex;flex-direction:column}
+.project-card:hover{border-color:rgba(6,182,212,0.3);transform:translateY(-6px);box-shadow:0 30px 60px rgba(0,0,0,0.4)}
+.project-card-glow{position:absolute;top:-80px;right:-80px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,0.08),transparent 70%);pointer-events:none}
+.project-num{font-family:var(--font-display);font-size:4.5rem;font-weight:300;color:rgba(255,255,255,0.04);line-height:1;margin-bottom:-1.5rem;position:relative;z-index:0}
+.project-content{position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
+.project-type{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:0.75rem}
+.project-title{font-family:var(--font-display);font-size:1.9rem;font-weight:400;line-height:1.2;margin-bottom:1rem}
+.project-desc{font-size:0.88rem;color:var(--grey);line-height:1.85;margin-bottom:1.75rem;flex:1}
+.project-stack{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.75rem}
+.project-divider{height:1px;background:var(--border);margin-bottom:1.5rem}
+.project-features{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.project-features li{font-size:0.8rem;color:var(--grey);padding-left:1.2rem;position:relative;line-height:1.6}
+.project-features li::before{content:'→';position:absolute;left:0;color:var(--cyan);font-size:0.75rem}
+
+/* EDUCATION */
+.edu-section{background:var(--navy2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:7rem 3rem}
+.edu-inner{max-width:1200px;margin:0 auto}
+.edu-timeline{margin-top:3.5rem;display:flex;flex-direction:column;gap:0}
+.edu-item{display:grid;grid-template-columns:220px 1fr;gap:3rem;padding:2.5rem 0;border-bottom:1px solid var(--border);position:relative}
+.edu-item:last-child{border-bottom:none}
+.edu-item::before{content:'';position:absolute;left:219px;top:0;bottom:0;width:1px;background:var(--border)}
+.edu-dot{position:absolute;left:212px;top:2.75rem;width:15px;height:15px;border-radius:50%;background:var(--navy2);border:2px solid var(--blue);z-index:1}
+.edu-item:first-child .edu-dot{background:var(--blue)}
+.edu-year{font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey2);padding-top:0.1rem;font-weight:500}
+.edu-body{}
+.edu-degree{font-family:var(--font-display);font-size:1.5rem;font-weight:400;margin-bottom:0.3rem}
+.edu-inst{font-size:0.88rem;color:var(--grey);margin-bottom:0.2rem}
+.edu-loc{font-size:0.78rem;color:var(--grey2)}
+
+/* CERT */
+.cert-strip{display:inline-flex;align-items:center;gap:0.75rem;padding:0.65rem 1.25rem;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:8px;font-size:0.82rem;color:#fcd34d;font-weight:400;margin-top:3rem}
+.cert-strip svg{width:16px;height:16px;opacity:0.8}
+
+/* CONTACT */
+.contact-section{padding:7rem 3rem;max-width:1200px;margin:0 auto}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-top:3.5rem;align-items:start}
+.contact-intro{font-size:1rem;color:var(--grey);line-height:1.9;margin-bottom:2.5rem}
+.contact-cards{display:flex;flex-direction:column;gap:0.75rem}
+.contact-card{display:flex;align-items:center;gap:1.25rem;padding:1.1rem 1.5rem;background:var(--navy2);border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--white);transition:all 0.25s}
+.contact-card:hover{border-color:var(--border2);background:var(--navy3);transform:translateX(6px)}
+.cc-icon{width:40px;height:40px;border-radius:9px;background:rgba(37,99,235,0.15);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.cc-info{display:flex;flex-direction:column}
+.cc-label{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey2);margin-bottom:0.15rem}
+.cc-value{font-size:0.88rem;font-weight:400}
+.cc-arrow{margin-left:auto;color:var(--grey2);font-size:0.9rem;transition:transform 0.25s}
+.contact-card:hover .cc-arrow{transform:translateX(3px);color:var(--blue-light)}
+
+.availability{background:var(--navy2);border:1px solid var(--border);border-radius:16px;padding:2rem}
+.avail-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem}
+.avail-dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,0.2);animation:pulse 2s infinite}
+.avail-title{font-size:0.85rem;font-weight:500}
+.avail-body{font-size:0.85rem;color:var(--grey);line-height:1.8;margin-bottom:1.5rem}
+.avail-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+.avail-tag{padding:0.3rem 0.8rem;border-radius:5px;font-size:0.75rem;background:rgba(34,197,94,0.08);color:#86efac;border:1px solid rgba(34,197,94,0.2)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--grey2)}
+footer a{color:var(--grey);text-decoration:none}
+footer a:hover{color:var(--white)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.fade{opacity:0;animation:fadeUp 0.8s ease forwards}
+.d1{animation-delay:0.1s}.d2{animation-delay:0.25s}.d3{animation-delay:0.4s}.d4{animation-delay:0.55s}.d5{animation-delay:0.7s}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:5rem 1.5rem 3rem}
+  .hero-right{display:none}
+  .section,.contact-section{padding:5rem 1.5rem}
+  .skills-wrapper,.edu-section{padding:5rem 1.5rem}
+  .about-grid,.contact-grid,.projects-grid{grid-template-columns:1fr;gap:2.5rem}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .edu-item{grid-template-columns:1fr;gap:0.5rem}
+  .edu-item::before,.edu-dot{display:none}
+  nav{padding:0 1.5rem}
+  .nav-links{display:none}
+  footer{padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-initials">SV</div>
+    <span class="nav-name">Sravani Vatti</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:vattisravani2@gmail.com" class="nav-hire">Hire a Fresher</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-grid"></div>
+
+  <div class="hero-left">
+    <div class="hero-badge fade d1"><span></span> Fresher · Frontend · Backend · Full Stack</div>
+    <h1 class="hero-title fade d2">
+      <strong>Sravani Vatti</strong>
+      Python <em>Full Stack</em> Developer
+    </h1>
+    <p class="hero-desc fade d3">
+      A passionate fresher skilled in both frontend (HTML, CSS, JavaScript, ReactJS) and backend (Python, Django, Flask, MySQL, REST APIs) — ready to work as a Frontend, Backend, or Full Stack Developer.
+    </p>
+    <div class="hero-actions fade d4">
+      <a href="#projects" class="btn btn-blue">View Projects →</a>
+      <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+    </div>
+    <div class="hero-links fade d5">
+      <a href="https://github.com/sravani123-rv" target="_blank" class="social-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/sravanivatti-042429299" target="_blank" class="social-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="mailto:vattisravani2@gmail.com" class="social-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="info-card">
+      <div class="info-card-label">Fresher · Available Now</div>
+      <div class="info-card-title">Frontend · Backend · Full Stack</div>
+      <div class="info-card-sub">Open to jobs & internships in any of these roles · Hyderabad</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Frontend stack</div>
+      <div class="info-card-title">HTML · CSS · JS · ReactJS</div>
+      <div class="stack-pills">
+        <span class="pill">HTML</span>
+        <span class="pill">CSS</span>
+        <span class="pill">JavaScript</span>
+        <span class="pill cyan">ReactJS</span>
+        <span class="pill cyan">Bootstrap</span>
+        <span class="pill gold">jQuery</span>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Backend stack</div>
+      <div class="info-card-title">Python · Django · Flask</div>
+      <div class="stack-pills">
+        <span class="pill">Python</span>
+        <span class="pill">Django</span>
+        <span class="pill">Flask</span>
+        <span class="pill cyan">MySQL</span>
+        <span class="pill cyan">MongoDB</span>
+        <span class="pill gold">REST APIs</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-tag">About me</div>
+  <h2 class="section-heading">Who I <em>am</em></h2>
+  <div class="about-grid">
+    <div class="about-body">
+      <p>I'm a fresher developer from Hyderabad with knowledge in both frontend and backend technologies — making me capable of applying for Frontend, Backend, or Full Stack Developer roles.</p>
+      <p>On the frontend, I work with HTML, CSS, JavaScript, ReactJS, and Bootstrap to build clean, responsive user interfaces. On the backend, I use Python with Django and Flask to build logic, APIs, and connect databases like MySQL and MongoDB.</p>
+      <p>I am a quick learner, hardworking, and ready to give my best from day one. Looking for my first opportunity to grow as a developer in a real team environment.</p>
+      <div class="about-highlight">
+        <div class="about-highlight-icon">🎯</div>
+        <div class="about-highlight-text">
+          <strong>My Goal</strong>
+          To start my career as a Frontend, Backend, or Full Stack Python Developer and grow into a confident, well-rounded professional.
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-val">2<span>+</span></div>
+          <div class="metric-lbl">Projects built</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val"><span>2</span></div>
+          <div class="metric-lbl">Frameworks</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">3<span>+</span></div>
+          <div class="metric-lbl">Databases</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val"><span>1</span></div>
+          <div class="metric-lbl">Certification</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="skills-wrapper" id="skills">
+  <div class="skills-inner">
+    <div class="section-tag">Skills</div>
+    <h2 class="section-heading">Technical <em>knowledge</em></h2>
+    <p style="color:var(--grey);margin-top:0.75rem;font-size:0.95rem;">Organized by role — I can contribute as a Frontend, Backend, or Full Stack Developer.</p>
+
+    <!-- ROLE CARDS -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem">
+
+      <div style="background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.25);border-radius:16px;padding:1.75rem">
+        <div style="font-size:1.6rem;margin-bottom:0.75rem">🎨</div>
+        <div style="font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--blue-light);font-weight:600;margin-bottom:0.5rem">Frontend Developer</div>
+        <div style="font-size:0.82rem;color:var(--grey);line-height:1.7;margin-bottom:1rem">Builds the visual side — what users see and interact with.</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+          <span class="s-tag">HTML</span><span class="s-tag">CSS</span><span class="s-tag">JavaScript</span><span class="s-tag">ReactJS</span><span class="s-tag">Bootstrap</span><span class="s-tag">jQuery</span>
+        </div>
+      </div>
+
+      <div style="background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.25);border-radius:16px;padding:1.75rem">
+        <div style="font-size:1.6rem;margin-bottom:0.75rem">⚙️</div>
+        <div style="font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:0.5rem">Backend Developer</div>
+        <div style="font-size:0.82rem;color:var(--grey);line-height:1.7;margin-bottom:1rem">Builds the logic, APIs, and database layer behind the scenes.</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+          <span class="s-tag">Python</span><span class="s-tag">Django</span><span class="s-tag">Flask</span><span class="s-tag">REST APIs</span><span class="s-tag">MySQL</span><span class="s-tag">MongoDB</span><span class="s-tag">PostgreSQL</span><span class="s-tag">Node.js</span>
+        </div>
+      </div>
+
+      <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:16px;padding:1.75rem">
+        <div style="font-size:1.6rem;margin-bottom:0.75rem">🚀</div>
+        <div style="font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:0.5rem">Full Stack Developer</div>
+        <div style="font-size:0.82rem;color:var(--grey);line-height:1.7;margin-bottom:1rem">Handles both frontend and backend — builds complete applications end to end.</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+          <span class="s-tag">Python</span><span class="s-tag">Django</span><span class="s-tag">Flask</span><span class="s-tag">ReactJS</span><span class="s-tag">HTML/CSS</span><span class="s-tag">MySQL</span><span class="s-tag">REST APIs</span><span class="s-tag">Git</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- OTHER SKILLS -->
+    <div style="margin-top:1.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem">
+      <div class="skill-block">
+        <div class="skill-icon">🗄️</div>
+        <div class="skill-name">Databases</div>
+        <div class="skill-items">
+          <span class="s-tag">MySQL</span><span class="s-tag">MongoDB</span><span class="s-tag">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-icon">🛠️</div>
+        <div class="skill-name">Tools & Version Control</div>
+        <div class="skill-items">
+          <span class="s-tag">Git</span><span class="s-tag">VS Code</span><span class="s-tag">Eclipse</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-icon">💬</div>
+        <div class="skill-name">Soft Skills</div>
+        <div class="skill-items">
+          <span class="s-tag">Problem-solving</span><span class="s-tag">Teamwork</span><span class="s-tag">Time Management</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="section-tag">Projects</div>
+  <h2 class="section-heading">What I've <em>built</em></h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-card-glow"></div>
+      <div class="project-num">01</div>
+      <div class="project-content">
+        <div class="project-type">Python · Backend · CRUD</div>
+        <h3 class="project-title">Virtual Contact Book</h3>
+        <p class="project-desc">A full-featured contact management application with complete CRUD operations. Built using Object-Oriented Programming principles for modularity, scalability, and maintainability.</p>
+        <div class="project-stack">
+          <span class="pill">Python</span>
+          <span class="pill">Flask</span>
+          <span class="pill cyan">MySQL</span>
+          <span class="pill cyan">HTML/CSS</span>
+          <span class="pill gold">OOP</span>
+        </div>
+        <div class="project-divider"></div>
+        <ul class="project-features">
+          <li>Full CRUD — Create, Read, Update, Delete contact records</li>
+          <li>Input validation and error handling for data integrity</li>
+          <li>Export/import contacts in CSV or JSON format</li>
+          <li>Modular code structure with OOP principles</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-glow"></div>
+      <div class="project-num">02</div>
+      <div class="project-content">
+        <div class="project-type">JavaScript · Frontend · DOM</div>
+        <h3 class="project-title">JavaScript Calculator</h3>
+        <p class="project-desc">A clean, responsive calculator built entirely with vanilla JavaScript, HTML, and CSS. Features real-time input handling and dynamic screen updates.</p>
+        <div class="project-stack">
+          <span class="pill">JavaScript</span>
+          <span class="pill cyan">HTML</span>
+          <span class="pill cyan">CSS</span>
+          <span class="pill gold">DOM Events</span>
+        </div>
+        <div class="project-divider"></div>
+        <ul class="project-features">
+          <li>Basic arithmetic — addition, subtraction, multiplication, division</li>
+          <li>Real-time input handling and dynamic screen updates</li>
+          <li>Clean code structure using functions and event listeners</li>
+          <li>Responsive, interactive user experience</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<div class="edu-section" id="education">
+  <div class="edu-inner">
+    <div class="section-tag">Education</div>
+    <h2 class="section-heading">Academic <em>background</em></h2>
+    <div class="edu-timeline">
+      <div class="edu-item">
+        <div class="edu-year">2022 — 2025</div>
+        <div class="edu-dot"></div>
+        <div class="edu-body">
+          <div class="edu-degree">Bachelor of Computer Applications</div>
+          <div class="edu-inst">Siddhartha Degree Women's College</div>
+          <div class="edu-loc">Dilsukhnagar, Hyderabad</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2020 — 2022</div>
+        <div class="edu-dot"></div>
+        <div class="edu-body">
+          <div class="edu-degree">Intermediate — MPC</div>
+          <div class="edu-inst">Sree Venkateshwara Junior College</div>
+          <div class="edu-loc">Champapet, Hyderabad</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2020</div>
+        <div class="edu-dot"></div>
+        <div class="edu-body">
+          <div class="edu-degree">Matriculation — SSC</div>
+          <div class="edu-inst">Vidya Bodhini High School</div>
+          <div class="edu-loc">Champapet, Hyderabad</div>
+        </div>
+      </div>
+    </div>
+    <div class="cert-strip">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Certified — AI & Life and Employability Skills · Magic Bus
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-tag">Contact</div>
+  <h2 class="section-heading">Let's <em>connect</em></h2>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-intro">I'm a fresher actively looking for my first job or internship as a Python Developer. I'm a fast learner, hardworking, and ready to give my best from day one. Feel free to reach out!</p>
+      <div class="contact-cards">
+        <a href="mailto:vattisravani2@gmail.com" class="contact-card">
+          <div class="cc-icon">✉️</div>
+          <div class="cc-info">
+            <span class="cc-label">Email</span>
+            <span class="cc-value">vattisravani2@gmail.com</span>
+          </div>
+          <span class="cc-arrow">→</span>
+        </a>
+        <a href="tel:+917981632919" class="contact-card">
+          <div class="cc-icon">📞</div>
+          <div class="cc-info">
+            <span class="cc-label">Phone</span>
+            <span class="cc-value">+91 79816 32919</span>
+          </div>
+          <span class="cc-arrow">→</span>
+        </a>
+        <a href="https://github.com/sravani123-rv" target="_blank" class="contact-card">
+          <div class="cc-icon">⌥</div>
+          <div class="cc-info">
+            <span class="cc-label">GitHub</span>
+            <span class="cc-value">github.com/sravani123-rv</span>
+          </div>
+          <span class="cc-arrow">→</span>
+        </a>
+        <a href="https://www.linkedin.com/in/sravanivatti-042429299" target="_blank" class="contact-card">
+          <div class="cc-icon">in</div>
+          <div class="cc-info">
+            <span class="cc-label">LinkedIn</span>
+            <span class="cc-value">linkedin.com/in/sravanivatti-042429299</span>
+          </div>
+          <span class="cc-arrow">→</span>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="availability">
+        <div class="avail-header">
+          <div class="avail-dot"></div>
+          <span class="avail-title">Available for opportunities</span>
+        </div>
+        <p class="avail-body">Fresher ready to start immediately. Looking for entry-level roles and internships in Python development, backend development, or full stack development. Based in Hyderabad — open to remote too.</p>
+        <div class="avail-tags">
+          <span class="avail-tag">Entry Level</span>
+          <span class="avail-tag">Internship</span>
+          <span class="avail-tag">Full-time</span>
+          <span class="avail-tag">Remote</span>
+          <span class="avail-tag">Hyderabad</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Sravani Vatti · Python Developer</span>
+  <span>Hyderabad, India · <a href="mailto:vattisravani2@gmail.com">vattisravani2@gmail.com</a></span>
+</footer>
+
+</body>
+</html>
